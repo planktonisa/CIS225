@@ -1,0 +1,35 @@
+.lctl-honeypot {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+.lctl-tool-category {
+    margin: 38px 0;
+}
+
+.lctl-tool-category > h2 {
+    padding-bottom: 8px;
+    border-bottom: 3px solid #d7c4f2;
+}
+
+.lctl-events .lctl-card {
+    border-top: 5px solid #ffe28a;
+}
+
+.lctl-featured-tool {
+    max-width: 700px;
+}
+
+.lctl-featured-tool .lctl-card {
+    border: 2px solid #d7c4f2;
+}
+
+@media (max-width: 540px) {
+    .lctl-form {
+        width: 100%;
+    }
+}

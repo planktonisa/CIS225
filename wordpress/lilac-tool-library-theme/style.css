@@ -1,0 +1,465 @@
+/*
+Theme Name: Lilac City Tool Library
+Theme URI: https://www.planktonisa.com/
+Author: CIS225 Student
+Description: An accessible, mobile-friendly WordPress theme for the Lilac City Tool Library.
+Version: 1.0.0
+Requires at least: 6.0
+Requires PHP: 7.4
+Text Domain: lilac-tool-library
+*/
+
+:root {
+    --lctl-ink: #292632;
+    --lctl-muted: #5b5864;
+    --lctl-lilac: #d7c4f2;
+    --lctl-lilac-dark: #4a2d68;
+    --lctl-yellow: #ffe28a;
+    --lctl-paper: #fbf9fd;
+    --lctl-white: #fff;
+    --lctl-line: #ded9e5;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--lctl-ink);
+    background: var(--lctl-paper);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-width: 320px;
+    margin: 0;
+    color: var(--lctl-ink);
+    background: var(--lctl-paper);
+    font-size: 1.08rem;
+    line-height: 1.65;
+}
+
+a {
+    color: var(--lctl-lilac-dark);
+    text-decoration-thickness: 0.1em;
+    text-underline-offset: 0.16em;
+}
+
+a:hover {
+    color: #28143d;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #8a5db4;
+    outline-offset: 3px;
+}
+
+.skip-link {
+    position: absolute;
+    z-index: 20;
+    top: 8px;
+    left: 8px;
+    padding: 10px 14px;
+    transform: translateY(-160%);
+    color: var(--lctl-white);
+    background: var(--lctl-ink);
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
+.site-header {
+    position: sticky;
+    z-index: 10;
+    top: 0;
+    border-bottom: 1px solid var(--lctl-line);
+    background: rgb(255 255 255 / 97%);
+    box-shadow: 0 3px 14px rgb(41 38 50 / 8%);
+}
+
+.header-inner {
+    display: flex;
+    width: min(1180px, calc(100% - 36px));
+    min-height: 84px;
+    margin: 0 auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.brand {
+    display: inline-flex;
+    min-width: 230px;
+    align-items: center;
+    gap: 10px;
+    color: var(--lctl-ink);
+    font-size: 1.08rem;
+    font-weight: 800;
+    line-height: 1.2;
+    text-decoration: none;
+}
+
+.brand > a:first-child {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.brand > a:last-child {
+    color: var(--lctl-ink);
+    text-decoration: none;
+}
+
+.brand-mark {
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+}
+
+.brand .custom-logo {
+    width: auto;
+    max-width: 58px;
+    max-height: 58px;
+}
+
+.site-nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.site-nav ul {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 4px;
+    list-style: none;
+}
+
+.site-nav a {
+    display: inline-block;
+    padding: 10px 11px;
+    border-radius: 6px;
+    color: var(--lctl-ink);
+    font-size: 0.96rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.site-nav a:hover,
+.site-nav .current-menu-item > a {
+    background: var(--lctl-lilac);
+    color: var(--lctl-ink);
+}
+
+.site-main {
+    min-height: 65vh;
+}
+
+.content-wrap {
+    width: min(1040px, calc(100% - 36px));
+    margin: 0 auto;
+    padding: 48px 0 72px;
+}
+
+.entry-content > * {
+    max-width: 78ch;
+}
+
+.entry-content > .alignwide,
+.entry-content > .wp-block-group,
+.entry-content > .lctl-wide {
+    max-width: none;
+}
+
+.entry-title,
+.entry-content h1,
+.entry-content h2,
+.entry-content h3 {
+    color: var(--lctl-ink);
+    line-height: 1.2;
+}
+
+.entry-title {
+    margin: 0 0 24px;
+    font-size: clamp(2.1rem, 5vw, 3.2rem);
+}
+
+.entry-content h2 {
+    margin-top: 2.2em;
+    font-size: clamp(1.55rem, 3vw, 2rem);
+}
+
+.entry-content h3 {
+    font-size: 1.3rem;
+}
+
+.entry-content p {
+    margin: 0 0 1.2em;
+}
+
+.entry-content img {
+    max-width: 100%;
+    height: auto;
+}
+
+.entry-content input,
+.entry-content select,
+.entry-content textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 12px;
+    border: 1px solid #77717f;
+    border-radius: 6px;
+    background: var(--lctl-white);
+    color: var(--lctl-ink);
+    font: inherit;
+}
+
+.entry-content textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.entry-content button,
+.entry-content input[type="submit"],
+.button-link {
+    display: inline-flex;
+    min-height: 48px;
+    padding: 10px 18px;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--lctl-ink);
+    border-radius: 6px;
+    background: var(--lctl-ink);
+    color: var(--lctl-white);
+    font: inherit;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.entry-content button:hover,
+.entry-content input[type="submit"]:hover,
+.button-link:hover {
+    border-color: var(--lctl-lilac-dark);
+    background: var(--lctl-lilac-dark);
+    color: var(--lctl-white);
+}
+
+.hero-panel {
+    padding: clamp(28px, 6vw, 64px);
+    border: 1px solid #c8b3e4;
+    border-radius: 18px;
+    background: linear-gradient(125deg, #eee4fb 0%, #fbf9fd 63%, #fff0b9 100%);
+}
+
+.hero-panel h1 {
+    max-width: 18ch;
+    margin: 0 0 16px;
+    font-size: clamp(2.5rem, 7vw, 4.5rem);
+    line-height: 1.05;
+}
+
+.hero-panel p {
+    max-width: 60ch;
+    font-size: 1.2rem;
+}
+
+.hero-actions {
+    display: flex;
+    margin-top: 24px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.hero-actions .button-link:last-child {
+    border-color: var(--lctl-ink);
+    background: transparent;
+    color: var(--lctl-ink);
+}
+
+.hero-actions .button-link:last-child:hover {
+    background: var(--lctl-yellow);
+}
+
+.lctl-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.lctl-card {
+    overflow: hidden;
+    border: 1px solid var(--lctl-line);
+    border-radius: 12px;
+    background: var(--lctl-white);
+    box-shadow: 0 5px 16px rgb(41 38 50 / 5%);
+}
+
+.lctl-card-body {
+    padding: 18px;
+}
+
+.lctl-card h3 {
+    margin: 0 0 8px;
+}
+
+.lctl-card p:last-child {
+    margin-bottom: 0;
+}
+
+.lctl-tool-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background: #eee4fb;
+}
+
+.lctl-badge {
+    display: inline-block;
+    margin: 0 6px 6px 0;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #eee4fb;
+    color: #38244d;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.lctl-notice {
+    margin: 20px 0;
+    padding: 14px 18px;
+    border-left: 5px solid var(--lctl-lilac-dark);
+    background: #f0eafa;
+}
+
+.lctl-notice.is-error {
+    border-color: #9c2525;
+    background: #fff0f0;
+}
+
+.lctl-form {
+    max-width: 680px;
+    margin: 22px 0;
+    padding: clamp(18px, 4vw, 30px);
+    border: 1px solid var(--lctl-line);
+    border-radius: 12px;
+    background: var(--lctl-white);
+}
+
+.lctl-form label {
+    display: block;
+    margin: 0 0 6px;
+    font-weight: 750;
+}
+
+.lctl-form .form-field {
+    margin: 0 0 18px;
+}
+
+.lctl-board-post {
+    margin: 16px 0;
+    padding: 18px;
+    border: 1px solid var(--lctl-line);
+    border-radius: 10px;
+    background: var(--lctl-white);
+}
+
+.lctl-board-post h3 {
+    margin-top: 0;
+}
+
+.lctl-event-date {
+    font-weight: 800;
+}
+
+.site-footer {
+    padding: 28px 18px;
+    background: var(--lctl-ink);
+    color: var(--lctl-white);
+    text-align: center;
+}
+
+.site-footer a {
+    color: var(--lctl-yellow);
+}
+
+.site-footer p {
+    margin: 4px 0;
+}
+
+@media (max-width: 840px) {
+    .header-inner {
+        padding: 12px 0;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .site-nav {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .site-nav ul {
+        justify-content: flex-start;
+    }
+
+    .site-nav a {
+        padding: 8px 10px;
+    }
+
+    .lctl-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 540px) {
+    body {
+        font-size: 1rem;
+    }
+
+    .header-inner,
+    .content-wrap {
+        width: min(100% - 24px, 1040px);
+    }
+
+    .brand {
+        min-width: 0;
+    }
+
+    .site-nav ul {
+        gap: 2px;
+    }
+
+    .site-nav a {
+        padding: 7px 8px;
+        font-size: 0.9rem;
+    }
+
+    .lctl-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .content-wrap {
+        padding-top: 30px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
